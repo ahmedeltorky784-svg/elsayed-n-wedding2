@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>دعوة فرح | السيد & N</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-dark: #160c08;
+    --bg-mid: #2b170e;
+    --gold: #e5be7b;
+    --gold-bright: #f7dfad;
+    --cream: #fbf4e6;
+    --card-bg: rgba(43, 23, 14, 0.88);
+    --border-gold: rgba(229, 190, 123, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #472616 0%, var(--bg-mid) 50%, var(--bg-dark) 100%);
+    font-family: 'Cairo', sans-serif;
+    color: var(--cream);
+    padding: 20px 14px 60px;
+    line-height: 1.85;
+  }
+  .container {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .sound-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 40;
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 12px;
+  }
+  .sound-btn {
+    background: rgba(22, 12, 8, 0.9);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-bright);
+    border-radius: 999px;
+    padding: 7px 15px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  }
+  .hero-card {
+    background: linear-gradient(165deg, rgba(64, 34, 19, 0.95) 0%, rgba(27, 14, 8, 0.98) 100%);
+    border: 1px solid var(--border-gold);
+    border-radius: 26px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(0,0,0,0.65);
+    margin-bottom: 18px;
+  }
+  .seal-badge {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f8dfad, #b9893d 75%, #7c561c 100%);
+    color: #231208;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  }
+  .invite-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-gold);
+    background: rgba(229, 190, 123, 0.12);
+    color: var(--gold-bright);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .couple-names {
+    font-family: 'Amiri', serif;
+    font-size: 36px;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+  }
+  .date-line {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .time-box {
+    background: rgba(18, 9, 5, 0.72);
+    border: 1px solid rgba(229, 190, 123, 0.25);
+    border-radius: 14px;
+    padding: 10px 6px;
+  }
+  .time-num {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    display: block;
+  }
+  .time-lbl {
+    font-size: 12px;
+    color: #e6d5b8;
+  }
+  .stage-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-gold);
+    border-radius: 22px;
+    padding: 22px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    white-space: pre-line;
+    font-size: 16px;
+  }
+  .hidden-stage {
+    display: none;
+  }
+  .hidden-stage.show {
+    display: block;
+    animation: popIn 0.4s ease;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .action-wrap {
+    text-align: center;
+    margin-top: 18px;
+  }
+  .gold-btn {
+    background: linear-gradient(135deg, #e7c17c 0%, #b58438 100%);
+    color: #1d0f07;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+  }
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    color: var(--gold-bright);
+    text-align: center;
+    margin-bottom: 12px;
+    white-space: normal;
+  }
+  .details-grid {
+    display: grid;
+    gap: 10px;
+    white-space: normal;
+    margin-bottom: 14px;
+  }
+  .detail-item {
+    background: rgba(18, 9, 5, 0.68);
+    border: 1px solid rgba(229, 190, 123, 0.22);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .detail-item strong {
+    color: var(--gold-bright);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .rsvp-form, .wish-form {
+    white-space: normal;
+    margin-top: 12px;
+  }
+  .field-inp, .field-sel {
+    width: 100%;
+    background: rgba(16, 8, 5, 0.85);
+    border: 1px solid rgba(229, 190, 123, 0.3);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: var(--cream);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .status-txt {
+    font-size: 13px;
+    color: var(--gold-bright);
+    font-weight: 700;
+    margin-top: 6px;
+    min-height: 20px;
+  }
+  .wish-list {
+    margin-top: 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .wish-item {
+    background: rgba(18, 9, 5, 0.65);
+    border-right: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .final-dua {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    white-space: normal;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="sound-bar">
+      <button type="button" class="sound-btn" id="soundBtn">🔊 الأغنية شغالة</button>
+    </div>
+
+    <div class="hero-card">
+      <div class="seal-badge">💍</div>
+      <div class="invite-tag">دعوة فرح • فرحة العمر</div>
+      <div class="couple-names">السيد &amp; N</div>
+      <div class="date-line">📅 الخميس 17/12/2026</div>
+      <div class="countdown-grid" id="countdown">
+        <div class="time-box"><span class="time-num" id="cdDays">00</span><span class="time-lbl">يوم</span></div>
+        <div class="time-box"><span class="time-num" id="cdHours">00</span><span class="time-lbl">ساعة</span></div>
+        <div class="time-box"><span class="time-num" id="cdMins">00</span><span class="time-lbl">دقيقة</span></div>
+        <div class="time-box"><span class="time-num" id="cdSecs">00</span><span class="time-lbl">ثانية</span></div>
+      </div>
+    </div>
+
+    <!-- الرسالة الأولى -->
+    <div class="stage-card" id="stage1">💍✨ سيد شعبان.. العد التنازلي بدأ لفرحة العمر! ✨💍
+بدأ العد التنازلي لأجمل أيام حياتك، اليوم اللي هتبدأ فيه حكاية جديدة مليانة حب وفرحة وراحة بال، واللي هتجمعك بإنسانة اختارها قلبك عشان تكمل معاك مشوار العمر ❤️
+ربنا يجعل فرحتك فرحة العمر، ويباركلك في خطيبتك ويبارك فيها ليك، ويجمع بينكم على خير ومحبة ومودة ورحمة، ويجعل بيتكم مليان بالضحكة والرضا والستر والسعادة 🤲🏻💗
+يارب تكون بداية حياة أجمل من كل اللي بتحلموا بيه، ويبعد عنكم كل شر، ويرزقكم أيام كلها خير وبركة، وتفضلوا سند لبعض في كل وقت، وشركاء في كل حلم وكل خطوة.
+ألف مليون مبروك يا سيد شعبان، وعقبال ما نشوف فرحتك الكبيرة ونفرح بيك من القلب، ربنا يتمم لكم على خير ويكتب لكم حياة سعيدة لا ينتهي فيها الحب ولا تغيب عنها الفرحة. 🥳💍❤️
+
+      <div class="action-wrap">
+        <button type="button" class="gold-btn" id="btnStage2">دوس كمان انت مستعجل لي 😂</button>
+      </div>
+    </div>
+
+    <!-- الرسالة الثانية -->
+    <div class="stage-card hidden-stage" id="stage2">💍❤️ بدأ العد التنازلي لفرحة العمر ❤️💍
+
+بكل الحب والفرحة بنبارك للعريس الغالي سيد شعبان، بمناسبة قرب ليلة زفافه، وندعيله من القلب إن ربنا يتمم له على خير، ويجعل أيامه كلها فرحة وسعادة.
+
+يارب بارك له ولعروسته، واجمع بينهم على خير ومودة ورحمة، وارزقهم حياة جميلة مليانة حب وراحة بال وستر، واجعل بيتهم عامر بالخير والبركة، ويكونوا سند لبعض طول العمر 🤲🏻❤️
+
+ألف مليون مبروك يا سيد شعبان، فرحتك فرحتنا، وعقبال ما نشوفك أسعد عريس، وربنا يجعلها بداية أجمل حكاية في حياتك. 🥳💍
+
+📅 الخميس 17/12/2026
+أجمل ليلة.. وأحلى فرحة.. وربنا يتمم على خير ❤️
+
+      <div class="action-wrap">
+        <button type="button" class="gold-btn" id="btnStage3">دوس يحب لسه كمان دعوة فرحنا عقبالك كده 😂❤️❤️</button>
+      </div>
+    </div>
+
+    <!-- دعوة الفرح وتفاصيل الحفل -->
+    <div class="stage-card hidden-stage" id="stage3">
+      <div class="section-title">✨ دعوة فرح السيد &amp; N ✨</div>
+      <div class="details-grid">
+        <div class="detail-item">
+          <strong>📅 الموعد</strong>
+          الخميس 17/12/2026 — أجمل ليلة وأحلى فرحة
+        </div>
+        <div class="detail-item">
+          <strong>🥂 برنامج الفرح</strong>
+          استقبال الأحباب • زفة العروسين • سهرة وفرحة العمر
+        </div>
+        <div class="detail-item">
+          <strong>📍 المكان</strong>
+          المطرية، الدقهلية — تشريفكم يسعدنا ويكمل فرحتنا
+        </div>
+      </div>
+
+      <form class="rsvp-form" id="rsvpForm">
+        <strong style="display:block; margin-bottom:6px; color:var(--gold-bright);">تأكيد الحضور</strong>
+        <input type="text" class="field-inp" id="guestName" placeholder="اكتب اسمك الكريم" required />
+        <select class="field-sel" id="guestStatus">
+          <option value="حاضر بإذن الله">حاضر بإذن الله</option>
+          <option value="مبارك من القلب">مبارك من القلب</option>
+        </select>
+        <button type="submit" class="gold-btn" style="width:100%;">تأكيد</button>
+        <div class="status-txt" id="rsvpMsg"></div>
+      </form>
+
+      <form class="wish-form" id="wishForm" style="margin-top:16px;">
+        <strong style="display:block; margin-bottom:6px; color:var(--gold-bright);">دفتر التهاني والدعوات</strong>
+        <input type="text" class="field-inp" id="wishAuthor" placeholder="اسمك" required />
+        <input type="text" class="field-inp" id="wishText" placeholder="اكتب تهنئة أو دعوة حلوة..." required />
+        <button type="submit" class="gold-btn" style="width:100%;">نشر التهنئة</button>
+        <div class="wish-list" id="wishList"></div>
+      </form>
+
+      <div class="action-wrap">
+        <button type="button" class="gold-btn" id="btnStage4">دوس يقلبي ❤️</button>
+      </div>
+    </div>
+
+    <!-- الختام والدعاء -->
+    <div class="stage-card hidden-stage final-dua" id="stage4">
+      عقبالك وعقبال كل مشتاق يارب العالمين
+      <br />
+      ادعيلنا دعوة حلوة من قلبك كده 🤲🏻❤️
+    </div>
+  </div>
+
+  <audio id="bgAudio" src="song.mp3" loop preload="auto"></audio>
+
+<script>
+  const bgAudio = document.getElementById("bgAudio");
+  const soundBtn = document.getElementById("soundBtn");
+  let userPaused = false;
+
+  function updateSoundUI() {
+    if (!bgAudio.paused) {
+      soundBtn.textContent = "🔊 الأغنية شغالة";
+    } else {
+      soundBtn.textContent = "🔇 تشغيل الأغنية";
+    }
+  }
+
+  function tryPlayAudio() {
+    if (userPaused) return;
+    bgAudio.play().then(updateSoundUI).catch(updateSoundUI);
+  }
+
+  window.addEventListener("load", () => {
+    tryPlayAudio();
+  });
+
+  document.addEventListener("pointerdown", () => {
+    if (!userPaused && bgAudio.paused) {
+      tryPlayAudio();
+    }
+  }, { passive: true });
+
+  soundBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (bgAudio.paused) {
+      userPaused = false;
+      tryPlayAudio();
+    } else {
+      userPaused = true;
+      bgAudio.pause();
+      updateSoundUI();
+    }
+  });
+
+  document.getElementById("btnStage2").addEventListener("click", () => {
+    tryPlayAudio();
+    const s2 = document.getElementById("stage2");
+    s2.classList.add("show");
+    s2.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("btnStage3").addEventListener("click", () => {
+    tryPlayAudio();
+    const s3 = document.getElementById("stage3");
+    s3.classList.add("show");
+    s3.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("btnStage4").addEventListener("click", () => {
+    tryPlayAudio();
+    const s4 = document.getElementById("stage4");
+    s4.classList.add("show");
+    s4.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.getElementById("rsvpForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    tryPlayAudio();
+    const name = document.getElementById("guestName").value.trim();
+    const st = document.getElementById("guestStatus").value;
+    document.getElementById("rsvpMsg").textContent = "تم تسجيل (" + name + ") — " + st + " ❤️";
+    e.target.reset();
+  });
+
+  document.getElementById("wishForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    tryPlayAudio();
+    const author = document.getElementById("wishAuthor").value.trim();
+    const text = document.getElementById("wishText").value.trim();
+    const item = document.createElement("div");
+    item.className = "wish-item";
+    item.innerHTML = "<strong>" + author + ":</strong> " + text;
+    document.getElementById("wishList").prepend(item);
+    e.target.reset();
+  });
+
+  const targetDate = new Date("2026-12-17T20:00:00+02:00").getTime();
+  function tickCountdown() {
+    const now = Date.now();
+    const diff = Math.max(0, targetDate - now);
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+    document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+    document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+    document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+</script>
+</body>
+</html>
